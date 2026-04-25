@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #F1ECE2;
+  --oat: #E8E0D0;
+  --ink: #1f1a14;
+  --ink-dim: rgba(31, 26, 20, 0.60);
+  --ink-faint: rgba(31, 26, 20, 0.35);
+  --terracotta: oklch(0.58 0.13 35);
+  --rule: rgba(31, 26, 20, 0.18);
+}
+
+* {
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.label-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.label-mono-11 {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.serif {
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+.link-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  background-image: linear-gradient(var(--terracotta), var(--terracotta));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: background-size 150ms ease;
+}
+.link-underline:hover {
+  background-size: 100% 2px;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.fade-up[data-revealed='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.stripe-fill {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ink) 0,
+    var(--ink) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+  background-color: var(--oat);
+  opacity: 1;
+}
+.stripe-fill > .stripe-mask {
+  background-color: var(--cream);
+}
